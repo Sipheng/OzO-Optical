@@ -1,753 +1,812 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="OzO Optical (អូហ្សូ អុបទិក) - A clearer view. A style that's you. Experience premium optical frames, precision lenses, and state-of-the-art eyecare technology in Phnom Penh.">
-  <title>OzO Optical (អូហ្សូ អុបទិក) | Premium Eyewear & Advanced Vision Care</title>
-  
-  <!-- Tailwind CSS -->
+  <title>OzO Optical (អូហ្សូ អុបទិក) | Precision Eyewear & Vision Care</title>
+  <meta name="description" content="Discover eyewear that brings your personality into focus at OzO Optical, Phnom Penh. High-precision optical technology, designer frames, and friendly vision care.">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       theme: {
         extend: {
           colors: {
-            ozo: {
-              dark: '#006039',
-              deep: '#00472a',
-              night: '#002918',
-              gold: '#c9c08f',
-              golddark: '#a89d67',
-              cream: '#f8f7f1',
-              card: '#f1efe6',
-              slate: '#19251f',
-              muted: '#627369'
-            }
+            emerald: {
+              DEFAULT: '#006039',
+              dark: '#00452f',
+              light: '#00854f',
+              glow: '#00aa65'
+            },
+            gold: {
+              DEFAULT: '#c9c08f',
+              rich: '#aa842d',
+              light: '#f2eed9'
+            },
+            cream: '#faf9f5',
+            surface: '#f4f2ea',
+            darkSurface: '#0b1612'
           },
           fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif']
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif']
           }
         }
       }
     }
   </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
-    
-    .glass-nav {
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(16px);
-    }
-    .dark-glass {
-      background: rgba(0, 96, 57, 0.85);
-      backdrop-filter: blur(12px);
-    }
-    .story-card {
-      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
-    }
-    .story-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 20px 40px rgba(0, 96, 57, 0.12);
-    }
-    .reveal {
-      opacity: 0;
-      transform: translateY(30px);
-      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-    /* Custom scrollbar */
+    /* Custom Scrollbar & Smooth Visual Depth */
     ::-webkit-scrollbar {
       width: 8px;
     }
     ::-webkit-scrollbar-track {
-      background: #f8f7f1;
+      background: #00452f;
     }
     ::-webkit-scrollbar-thumb {
-      background: #006039;
+      background: #c9c08f;
       border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #aa842d;
+    }
+
+    /* Glassmorphism utility */
+    .glass-nav {
+      background: rgba(0, 69, 47, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 192, 143, 0.25);
+    }
+    .glass-card-dark {
+      background: rgba(11, 22, 18, 0.75);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(201, 192, 143, 0.2);
+    }
+
+    /* Reveal Animation States */
+    .reveal-el {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-el.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Continuous subtle floating animation */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(0.5deg); }
+    }
+    .animate-float {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    /* Custom lens reflection shimmer */
+    .lens-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .lens-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -150%;
+      left: -150%;
+      width: 300%;
+      height: 300%;
+      background: linear-gradient(
+        45deg,
+        transparent 45%,
+        rgba(201, 192, 143, 0.15) 50%,
+        transparent 55%
+      );
+      transition: transform 0.8s ease;
+      transform: stroke;
+    }
+    .lens-shimmer:hover::after {
+      transform: translate(50%, 50%);
+    }
+
+    /* Golden text gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #f2eed9 0%, #c9c08f 50%, #aa842d 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
   </style>
 </head>
-<body class="bg-ozo-cream text-ozo-slate antialiased overflow-x-hidden">
+<body class="bg-cream text-slate-800 antialiased selection:bg-gold selection:text-emerald-dark">
 
-  <!-- Header / Navigation -->
-  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-ozo-dark/10 transition-all duration-300">
+  <!-- STICKY GLASS HEADER -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav border-b border-gold/20 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
       <!-- Brand Logo & Name -->
       <a href="#hero" class="flex items-center gap-3 group">
-        <div class="w-11 h-11 rounded-full bg-ozo-dark p-1.5 flex items-center justify-center text-ozo-gold shadow-md group-hover:scale-105 transition-transform">
-          <!-- Logo Icon SVG -->
-          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="8">
-            <circle cx="32" cy="50" r="22" stroke-linecap="round"/>
-            <circle cx="68" cy="50" r="22" stroke-linecap="round"/>
-            <path d="M54 50 H46" stroke-width="8"/>
-          </svg>
+        <div class="w-12 h-12 rounded-full bg-emerald-dark border border-gold/40 flex items-center justify-center p-1 shadow-lg group-hover:border-gold transition-colors">
+          <img src="assets/ozo-logo.png" alt="OzO Optical Logo" class="w-full h-full object-contain rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/00452f/c9c08f?text=OzO';">
         </div>
-        <div>
-          <span class="block text-xl font-bold tracking-tight text-ozo-dark leading-none">OzO Optical</span>
-          <span class="text-[11px] font-medium tracking-wider text-ozo-golddark uppercase">អូហ្សូ អុបទិក · Vision Care</span>
+        <div class="flex flex-col">
+          <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-white group-hover:text-gold transition-colors">OzO Optical</span>
+          <span class="text-[10px] text-gold tracking-widest uppercase font-semibold">អូហ្សូ អុបទិក</span>
         </div>
       </a>
 
-      <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-ozo-slate">
-        <a href="#frames" class="hover:text-ozo-dark transition-colors">Frames</a>
-        <a href="#lenses" class="hover:text-ozo-dark transition-colors">Lenses</a>
-        <a href="#technology" class="hover:text-ozo-dark transition-colors">Technology</a>
-        <a href="#fitting" class="hover:text-ozo-dark transition-colors">Service</a>
-        <a href="#packaging" class="hover:text-ozo-dark transition-colors">Unboxing</a>
-        <a href="#location" class="hover:text-ozo-dark transition-colors">Find Us</a>
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-emerald-100">
+        <a href="#frames" class="hover:text-gold transition-colors">Frames</a>
+        <a href="#lenses" class="hover:text-gold transition-colors">Lenses</a>
+        <a href="#autorefractor" class="hover:text-gold transition-colors">Diagnostics</a>
+        <a href="#crafting" class="hover:text-gold transition-colors">Edging Lab</a>
+        <a href="#service" class="hover:text-gold transition-colors">Care & Fitting</a>
+        <a href="#packaging" class="hover:text-gold transition-colors">Unboxing</a>
+        <a href="#location" class="hover:text-gold transition-colors">Map & Location</a>
       </nav>
 
-      <!-- CTA Button & Mobile Toggle -->
-      <div class="flex items-center gap-3">
-        <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 bg-ozo-dark text-white px-5 py-2.5 rounded-full font-semibold text-sm shadow-md hover:bg-ozo-deep transition-all transform hover:-translate-y-0.5">
-          <span>Book Fitting</span>
-          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-        </button>
-        <button id="mobileMenuBtn" aria-label="Toggle menu" class="md:hidden p-2 rounded-xl bg-ozo-dark/5 text-ozo-dark hover:bg-ozo-dark/10">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
+      <!-- CTA Nav Button -->
+      <div class="hidden sm:flex items-center gap-4">
+        <a href="#contact" class="px-5 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider bg-gold text-emerald-dark hover:bg-gold-light hover:shadow-lg transition-all transform hover:-translate-y-0.5">
+          Book Exam
+        </a>
       </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" class="md:hidden text-white p-2 rounded-lg focus:outline-none" aria-label="Toggle Navigation">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path id="menu-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
     </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-ozo-dark/10 px-6 py-5 flex flex-col gap-4 text-base font-semibold">
-      <a href="#frames" class="mobile-link py-1 hover:text-ozo-dark">Frames Collection</a>
-      <a href="#lenses" class="mobile-link py-1 hover:text-ozo-dark">Precision Lenses</a>
-      <a href="#technology" class="mobile-link py-1 hover:text-ozo-dark">Diagnostic & Machine Tech</a>
-      <a href="#fitting" class="mobile-link py-1 hover:text-ozo-dark">Customer Service & Fitting</a>
-      <a href="#packaging" class="mobile-link py-1 hover:text-ozo-dark">Premium Packaging</a>
-      <a href="#social" class="mobile-link py-1 hover:text-ozo-dark">Social Hub</a>
-      <a href="#location" class="mobile-link py-1 hover:text-ozo-dark">Map & Directions</a>
-      <button onclick="openBookingModal()" class="w-full bg-ozo-dark text-white py-3 rounded-xl font-bold mt-2">Book Consultation</button>
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden md:hidden bg-emerald-dark border-b border-gold/20 px-6 py-6 space-y-4 text-emerald-100">
+      <a href="#frames" class="block text-base hover:text-gold transition-colors mobile-link">Glasses Frames</a>
+      <a href="#lenses" class="block text-base hover:text-gold transition-colors mobile-link">Precision Lenses</a>
+      <a href="#autorefractor" class="block text-base hover:text-gold transition-colors mobile-link">Autorefractor Test</a>
+      <a href="#crafting" class="block text-base hover:text-gold transition-colors mobile-link">Lens Edging Machine</a>
+      <a href="#service" class="block text-base hover:text-gold transition-colors mobile-link">Friendly Opticians</a>
+      <a href="#packaging" class="block text-base hover:text-gold transition-colors mobile-link">Handover & Packaging</a>
+      <a href="#location" class="block text-base hover:text-gold transition-colors mobile-link">Location & Map</a>
+      <a href="#contact" class="inline-block w-full text-center px-5 py-3 rounded-full text-sm font-bold uppercase tracking-wider bg-gold text-emerald-dark">
+        Book Appointment
+      </a>
     </div>
   </header>
 
-  <!-- Section 1: Hero Banner -->
-  <section id="hero" class="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-ozo-cream via-white to-ozo-cream">
-    <!-- Subtle Background Accents -->
-    <div class="absolute top-1/4 right-0 w-96 h-96 bg-ozo-gold/10 rounded-full blur-3xl -z-10"></div>
-    <div class="absolute bottom-10 left-0 w-80 h-80 bg-ozo-dark/5 rounded-full blur-3xl -z-10"></div>
+  <!-- ENDLESS SCROLL CONTAINER -->
+  <main class="w-full overflow-hidden">
 
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Hero Text -->
-        <div class="lg:col-span-7 space-y-8 text-center lg:text-left reveal">
-          <div class="inline-flex items-center gap-2 bg-ozo-dark/5 border border-ozo-dark/10 px-4 py-1.5 rounded-full">
-            <span class="w-2 h-2 rounded-full bg-ozo-gold animate-pulse"></span>
-            <span class="text-xs font-bold tracking-widest uppercase text-ozo-dark">OzO Optical Phnom Penh · អូហ្សូ អុបទិក</span>
-          </div>
+    <!-- HERO SECTION -->
+    <section id="hero" class="relative min-h-screen pt-28 pb-16 flex items-center justify-center bg-gradient-to-br from-emerald-dark via-emerald to-emerald-dark text-white">
+      <!-- Ambient Background Pattern & Glows -->
+      <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#c9c08f_1px,transparent_1px)] [background-size:24px_24px] pointer-events-none"></div>
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-gold/10 rounded-full blur-3xl pointer-events-none"></div>
 
-          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-ozo-slate tracking-tight leading-[1.1]">
-            A clearer view.<br>
-            <span class="text-ozo-dark italic font-serif font-normal">A style that's you.</span>
-          </h1>
-
-          <p class="text-lg sm:text-xl text-ozo-muted font-normal max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-            Discover eyewear that brings your personality into focus. From everyday essentials to frames that make a statement, find a look that feels like you.
-          </p>
-
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
-            <a href="#frames" class="bg-ozo-dark hover:bg-ozo-deep text-white px-8 py-4 rounded-full font-bold text-base shadow-xl shadow-ozo-dark/20 transition-all transform hover:-translate-y-1">
-              Explore Eyewear Collection
-            </a>
-            <a href="#technology" class="bg-white border-2 border-ozo-dark text-ozo-dark hover:bg-ozo-dark hover:text-white px-8 py-4 rounded-full font-bold text-base transition-all">
-              Our Technology
-            </a>
-          </div>
-
-          <!-- Feature badges -->
-          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-ozo-dark/10 text-center lg:text-left">
-            <div>
-              <p class="text-2xl font-extrabold text-ozo-dark">100%</p>
-              <p class="text-xs text-ozo-muted font-medium">Precision Lens Craft</p>
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Hero Copy -->
+          <div class="lg:col-span-7 space-y-8 reveal-el">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-gold/40 bg-emerald-dark/60 backdrop-blur-md">
+              <span class="w-2 h-2 rounded-full bg-gold animate-pulse"></span>
+              <span class="text-xs font-semibold uppercase tracking-widest text-gold">OzO Optical Phnom Penh · អូហ្សូ អុបទិក</span>
             </div>
-            <div>
-              <p class="text-2xl font-extrabold text-ozo-dark">Modern</p>
-              <p class="text-xs text-ozo-muted font-medium">Autorefractor Suite</p>
-            </div>
-            <div>
-              <p class="text-2xl font-extrabold text-ozo-dark">Custom</p>
-              <p class="text-xs text-ozo-muted font-medium">Personal Fitting</p>
-            </div>
-          </div>
-        </div>
 
-        <!-- Hero Visual Showcase -->
-        <div class="lg:col-span-5 relative reveal">
-          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white bg-white group">
-            <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&q=85" alt="Real glasses frame close up" class="w-full h-[450px] object-cover group-hover:scale-105 transition-transform duration-700">
-            <div class="absolute inset-0 bg-gradient-to-t from-ozo-night/80 via-transparent to-transparent flex flex-col justify-end p-6 text-white">
-              <span class="text-ozo-gold text-xs font-bold uppercase tracking-widest mb-1">Handcrafted Details</span>
-              <p class="text-lg font-bold">Premium Japanese Acetate & Titanium</p>
+            <!-- MANDATORY EXACT SLOGAN & INTRO -->
+            <h1 class="font-serif text-4xl sm:text-6xl lg:text-7xl font-bold leading-tight tracking-tight">
+              A clearer view.<br>
+              <span class="italic text-gold-gradient font-normal">A style that's you.</span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-emerald-100 font-light leading-relaxed max-w-2xl">
+              Discover eyewear that brings your personality into focus. From everyday essentials to frames that make a statement, find a look that feels like you.
+            </p>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#frames" class="px-8 py-4 rounded-full bg-gold text-emerald-dark font-bold text-sm uppercase tracking-wider hover:bg-white hover:shadow-2xl hover:shadow-gold/20 transition-all transform hover:-translate-y-1">
+                Explore Eyewear Collection ↓
+              </a>
+              <a href="#contact" class="px-8 py-4 rounded-full border border-gold/40 hover:border-gold bg-emerald-dark/30 backdrop-blur-sm text-gold hover:text-white font-semibold text-sm uppercase tracking-wider transition-all">
+                Visit Shop
+              </a>
+            </div>
+
+            <!-- Trust Badge Highlights -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-gold/20 text-xs sm:text-sm text-emerald-200">
+              <div>
+                <p class="text-white font-semibold text-lg font-serif">100% Real</p>
+                <p class="text-emerald-200/80">Craftsmanship & Fitting</p>
+              </div>
+              <div>
+                <p class="text-white font-semibold text-lg font-serif">Computerized</p>
+                <p class="text-emerald-200/80">Autorefractor Exams</p>
+              </div>
+              <div>
+                <p class="text-white font-semibold text-lg font-serif">Custom-Edged</p>
+                <p class="text-emerald-200/80">Precision Lenses</p>
+              </div>
             </div>
           </div>
-          <!-- Floating badge -->
-          <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-ozo-dark/10 hidden sm:flex items-center gap-3">
-            <div class="w-12 h-12 rounded-xl bg-ozo-dark/10 flex items-center justify-center text-ozo-dark font-bold">
-              👓
-            </div>
-            <div>
-              <p class="text-xs font-bold text-ozo-dark uppercase">Personalized</p>
-              <p class="text-sm font-semibold text-ozo-slate">Styling & Vision Exam</p>
+
+          <!-- Hero Real Human Image Feature -->
+          <div class="lg:col-span-5 relative reveal-el">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Backdrop Frame Accent -->
+              <div class="absolute -inset-4 rounded-3xl border border-gold/30 bg-gold/5 transform rotate-3"></div>
+              
+              <!-- Real Human Eyewear Photo -->
+              <div class="relative rounded-2xl overflow-hidden shadow-2xl border border-gold/40 aspect-[4/5] lens-shimmer">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1200&q=85" 
+                     alt="Customer wearing stylish OzO optical glasses frame" 
+                     class="w-full h-full object-cover transform hover:scale-105 transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/90 via-transparent to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-card-dark text-white border border-gold/30">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-medium text-gold uppercase tracking-wider">Featured Style</p>
+                      <p class="text-base font-serif font-bold text-white">Titanium Luxury Series</p>
+                    </div>
+                    <span class="w-8 h-8 rounded-full bg-gold/20 flex items-center justify-center text-gold">👓</span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
+
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Section 2: Frames & Eyewear Gallery -->
-  <section id="frames" class="py-24 bg-white border-t border-ozo-dark/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-12 reveal">
-        <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">Curated Eyewear</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate mt-2">Real Optical Frames & Styles</h2>
-        <p class="text-ozo-muted mt-3">From lightweight titanium to handcrafted acetate. Designed for daily comfort and timeless elegance.</p>
+      <!-- Scroll Indicator Badge -->
+      <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-80 hover:opacity-100 transition-opacity">
+        <span class="text-[11px] text-gold uppercase tracking-widest font-semibold">Scroll Journey</span>
+        <div class="w-5 h-9 rounded-full border-2 border-gold/50 flex justify-center p-1">
+          <div class="w-1 h-2 bg-gold rounded-full animate-bounce"></div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 1: GLASSES FRAME SELECTION -->
+    <section id="frames" class="py-24 bg-cream relative border-b border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <!-- Filter Tabs -->
-        <div class="flex flex-wrap justify-center gap-2 mt-8">
-          <button onclick="filterFrames('all')" class="filter-btn active bg-ozo-dark text-white px-5 py-2 rounded-full text-sm font-semibold transition-all">All Frames</button>
-          <button onclick="filterFrames('acetate')" class="filter-btn bg-ozo-cream text-ozo-slate hover:bg-ozo-dark/10 px-5 py-2 rounded-full text-sm font-semibold transition-all">Acetate Essentials</button>
-          <button onclick="filterFrames('titanium')" class="filter-btn bg-ozo-cream text-ozo-slate hover:bg-ozo-dark/10 px-5 py-2 rounded-full text-sm font-semibold transition-all">Ultra Titanium</button>
-          <button onclick="filterFrames('sunglasses')" class="filter-btn bg-ozo-cream text-ozo-slate hover:bg-ozo-dark/10 px-5 py-2 rounded-full text-sm font-semibold transition-all">Sun & UV Protection</button>
+        <!-- Section Header -->
+        <div class="max-w-3xl mx-auto text-center mb-16 reveal-el">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block mb-3">Chapter 01</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Glasses Frame Selection</h2>
+          <p class="mt-4 text-slate-600 text-base sm:text-lg">From ultralight aerospace titanium to hand-polished Italian acetate. Find frames sculpted to match your face structure and lifestyle.</p>
+        </div>
+
+        <!-- Real Frames Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Frame 1 -->
+          <div class="glass-card rounded-2xl overflow-hidden p-4 shadow-lg hover:shadow-2xl transition-all duration-300 reveal-el group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 mb-5">
+              <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=800&q=80" 
+                   alt="Modern designer optical frame close up" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-emerald-dark text-gold text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Minimalist</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-emerald-dark group-hover:text-gold-rich transition-colors">Slim Titanium Contour</h3>
+            <p class="text-sm text-slate-600 mt-2">Featherlight, hypoallergenic frame engineered for all-day seamless comfort.</p>
+            <div class="mt-4 pt-4 border-t border-slate-200/60 flex justify-between items-center text-xs text-slate-500">
+              <span>Weight: 9.2 grams</span>
+              <span class="font-semibold text-emerald">Japanese Engineering</span>
+            </div>
+          </div>
+
+          <!-- Frame 2 -->
+          <div class="glass-card rounded-2xl overflow-hidden p-4 shadow-lg hover:shadow-2xl transition-all duration-300 reveal-el group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 mb-5">
+              <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80" 
+                   alt="Real man wearing classic optical frame" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-gold text-emerald-dark text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Classic Bold</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-emerald-dark group-hover:text-gold-rich transition-colors">Handcrafted Acetate</h3>
+            <p class="text-sm text-slate-600 mt-2">Rich tortoise and deep obsidian tones designed to accent professional style.</p>
+            <div class="mt-4 pt-4 border-t border-slate-200/60 flex justify-between items-center text-xs text-slate-500">
+              <span>Finish: High-Gloss Polish</span>
+              <span class="font-semibold text-emerald">Custom Fit Hinges</span>
+            </div>
+          </div>
+
+          <!-- Frame 3 -->
+          <div class="glass-card rounded-2xl overflow-hidden p-4 shadow-lg hover:shadow-2xl transition-all duration-300 reveal-el group">
+            <div class="relative aspect-[4/3] rounded-xl overflow-hidden bg-slate-100 mb-5">
+              <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" 
+                   alt="Eyewear frames collection display on glass shelves" 
+                   class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <span class="absolute top-3 right-3 bg-emerald-dark text-gold text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Bespoke</span>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-emerald-dark group-hover:text-gold-rich transition-colors">Geometric Signature</h3>
+            <p class="text-sm text-slate-600 mt-2">Avant-garde frame silhouettes curated for expression and individuality.</p>
+            <div class="mt-4 pt-4 border-t border-slate-200/60 flex justify-between items-center text-xs text-slate-500">
+              <span>Variations: 12 Colors</span>
+              <span class="font-semibold text-emerald">OzO Exclusive</span>
+            </div>
+          </div>
+
         </div>
       </div>
+    </section>
 
-      <!-- Gallery Grid -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        <!-- Frame Card 1 -->
-        <div class="frame-card acetate story-card bg-ozo-cream rounded-3xl overflow-hidden border border-ozo-dark/10 p-4 reveal">
-          <div class="relative h-64 rounded-2xl overflow-hidden bg-white">
-            <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=800&q=80" alt="Acetate Optical Frame" class="w-full h-full object-cover">
-            <span class="absolute top-3 left-3 bg-ozo-dark text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Acetate</span>
-          </div>
-          <div class="p-4 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-lg text-ozo-slate">OzO Classic Tortoise</h3>
-              <p class="text-xs text-ozo-muted">Hand-polished Italian Acetate</p>
-            </div>
-            <button onclick="openFrameModal('OzO Classic Tortoise', 'Italian Acetate', 'https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=800&q=80')" class="w-10 h-10 rounded-full bg-ozo-dark text-white flex items-center justify-center hover:bg-ozo-deep transition-colors">
-              🔍
-            </button>
-          </div>
-        </div>
 
-        <!-- Frame Card 2 -->
-        <div class="frame-card titanium story-card bg-ozo-cream rounded-3xl overflow-hidden border border-ozo-dark/10 p-4 reveal">
-          <div class="relative h-64 rounded-2xl overflow-hidden bg-white">
-            <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80" alt="Titanium Slim Frame" class="w-full h-full object-cover">
-            <span class="absolute top-3 left-3 bg-ozo-golddark text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Titanium</span>
-          </div>
-          <div class="p-4 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-lg text-ozo-slate">OzO Feather Titanium</h3>
-              <p class="text-xs text-ozo-muted">Ultra-lightweight 8.5g frame</p>
-            </div>
-            <button onclick="openFrameModal('OzO Feather Titanium', 'Japanese Titanium', 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=80')" class="w-10 h-10 rounded-full bg-ozo-dark text-white flex items-center justify-center hover:bg-ozo-deep transition-colors">
-              🔍
-            </button>
-          </div>
-        </div>
-
-        <!-- Frame Card 3 -->
-        <div class="frame-card sunglasses story-card bg-ozo-cream rounded-3xl overflow-hidden border border-ozo-dark/10 p-4 reveal">
-          <div class="relative h-64 rounded-2xl overflow-hidden bg-white">
-            <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=80" alt="Sun Protection Glasses" class="w-full h-full object-cover">
-            <span class="absolute top-3 left-3 bg-ozo-slate text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Polarized Sun</span>
-          </div>
-          <div class="p-4 flex items-center justify-between">
-            <div>
-              <h3 class="font-bold text-lg text-ozo-slate">OzO Urban Sol</h3>
-              <p class="text-xs text-ozo-muted">100% UV400 Protection</p>
-            </div>
-            <button onclick="openFrameModal('OzO Urban Sol', 'Polarized UV Shield', 'https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=80')" class="w-10 h-10 rounded-full bg-ozo-dark text-white flex items-center justify-center hover:bg-ozo-deep transition-colors">
-              🔍
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 3: Precision Lenses & Optics -->
-  <section id="lenses" class="py-24 bg-ozo-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Text Left -->
-        <div class="lg:col-span-5 space-y-6 reveal">
-          <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">Optics Engineering</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate">High-Performance Lenses tailored for your vision</h2>
-          <p class="text-ozo-muted leading-relaxed">
-            Your eyes deserve more than standard vision correction. At OzO Optical, we calibrate every single lens for clarity, anti-fatigue, and long-lasting scratch protection.
-          </p>
-
-          <div class="space-y-4 pt-2">
-            <div class="p-4 bg-white rounded-2xl border border-ozo-dark/10 flex items-start gap-4 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-ozo-dark/10 text-ozo-dark flex items-center justify-center font-bold text-lg">💻</div>
-              <div>
-                <h4 class="font-bold text-ozo-slate">Blue-Cut Digital Defense</h4>
-                <p class="text-xs text-ozo-muted mt-0.5">Filters harmful blue light from screens, reducing eye fatigue and headaches.</p>
-              </div>
-            </div>
-
-            <div class="p-4 bg-white rounded-2xl border border-ozo-dark/10 flex items-start gap-4 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-ozo-gold/20 text-ozo-dark flex items-center justify-center font-bold text-lg">☀️</div>
-              <div>
-                <h4 class="font-bold text-ozo-slate">Photochromic Transition Lenses</h4>
-                <p class="text-xs text-ozo-muted mt-0.5">Seamlessly darkens under sunlight and returns to crystal clear indoors.</p>
-              </div>
-            </div>
-
-            <div class="p-4 bg-white rounded-2xl border border-ozo-dark/10 flex items-start gap-4 shadow-sm">
-              <div class="w-10 h-10 rounded-xl bg-ozo-dark/10 text-ozo-dark flex items-center justify-center font-bold text-lg">👓</div>
-              <div>
-                <h4 class="font-bold text-ozo-slate">Custom Progressive Lenses</h4>
-                <p class="text-xs text-ozo-muted mt-0.5">Smooth transition between reading, intermediate, and distance vision.</p>
+    <!-- SECTION 2: PRECISION OPTICAL LENSES -->
+    <section id="lenses" class="py-24 bg-surface relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Lens Visual Showcase -->
+          <div class="lg:col-span-6 order-2 lg:order-1 reveal-el">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gold/30 aspect-square sm:aspect-[4/3] lens-shimmer">
+              <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Precision optical lenses reflecting crystal clear optical coatings" 
+                   class="w-full h-full object-cover">
+              
+              <div class="absolute top-6 left-6 p-4 rounded-xl glass-card-dark text-white border border-gold/30">
+                <p class="text-xs text-gold uppercase font-bold tracking-wider">Multi-Layer Technology</p>
+                <p class="text-sm font-semibold mt-1">99.8% Light Transmittance</p>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Lens Visual Showcase Right -->
-        <div class="lg:col-span-7 reveal">
-          <div class="relative rounded-3xl overflow-hidden shadow-2xl bg-white border-4 border-white">
-            <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?auto=format&fit=crop&w=1200&q=85" alt="Precision Lens Crafting" class="w-full h-[480px] object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-ozo-night/85 via-ozo-night/20 to-transparent p-8 flex flex-col justify-end text-white">
-              <span class="text-ozo-gold text-xs font-extrabold uppercase tracking-widest">Multi-Coating Technology</span>
-              <h3 class="text-2xl font-bold mt-1">Anti-Reflective & Hydrophobic Coatings</h3>
-              <p class="text-sm text-gray-200 mt-2 max-w-xl">
-                Reduces glare from headlights and night lights while repelling water, dust, and fingerprints.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Eyecare Technology (Autorefractor & Edging Machine) -->
-  <section id="technology" class="py-24 bg-white border-t border-ozo-dark/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
-        <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">Precision & Science</span>
-        <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate mt-2">State-of-the-Art Optical Technology</h2>
-        <p class="text-ozo-muted mt-3">We combine advanced diagnostic autorefractor machines with high-precision computer-guided lens edging tools.</p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Tech Card 1: Autorefractor Machine -->
-        <div class="story-card bg-ozo-cream rounded-3xl p-8 border border-ozo-dark/10 flex flex-col justify-between reveal">
-          <div>
-            <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-white">
-              <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=800&q=80" alt="Autorefractor Vision Diagnostic Machine" class="w-full h-full object-cover">
-            </div>
-            <span class="bg-ozo-dark text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Diagnostic Suite</span>
-            <h3 class="text-2xl font-bold text-ozo-slate mt-4">Automated Computerized Autorefractor</h3>
-            <p class="text-ozo-muted text-sm mt-2 leading-relaxed">
-              Provides pinpoint accurate refractive error measurements in seconds. Ensures your prescription for myopia, hyperopia, or astigmatism is accurate down to the millimeter.
+          <!-- Lens Content -->
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 reveal-el">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block">Chapter 02</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Precision Optical Lenses</h2>
+            <p class="text-slate-600 text-lg leading-relaxed">
+              Every prescription lens at OzO Optical is crafted for flawless visual clarity. We offer customized coatings designed to protect your vision against digital strain, glare, and harmful UV rays.
             </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-ozo-dark/10 flex items-center justify-between text-xs font-semibold text-ozo-dark">
-            <span>✓ High-speed digital eye measurement</span>
-            <span>✓ Astigmatism axis mapping</span>
-          </div>
-        </div>
 
-        <!-- Tech Card 2: Lens Edging Machine -->
-        <div class="story-card bg-ozo-cream rounded-3xl p-8 border border-ozo-dark/10 flex flex-col justify-between reveal">
-          <div>
-            <div class="h-64 rounded-2xl overflow-hidden mb-6 bg-white">
-              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="Automatic Lens Edging Machine" class="w-full h-full object-cover">
-            </div>
-            <span class="bg-ozo-golddark text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full">Precision Craft</span>
-            <h3 class="text-2xl font-bold text-ozo-slate mt-4">3D Computerized Lens Edging Machine</h3>
-            <p class="text-ozo-muted text-sm mt-2 leading-relaxed">
-              Our automated CNC edging machine cuts and shapes raw optical lenses to fit your frame's exact groove geometry, ensuring zero distortion and flawless mounting.
-            </p>
-          </div>
-          <div class="mt-6 pt-4 border-t border-ozo-dark/10 flex items-center justify-between text-xs font-semibold text-ozo-dark">
-            <span>✓ 3D Bevel & Groove Cutting</span>
-            <span>✓ Zero Frame Tension Mounting</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 5: Friendly Customer Service & Consultation -->
-  <section id="fitting" class="py-24 bg-ozo-dark text-white relative overflow-hidden">
-    <div class="absolute right-0 top-0 w-1/2 h-full bg-ozo-deep/50 clip-path-polygon -z-0"></div>
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Visual Left -->
-        <div class="lg:col-span-6 reveal">
-          <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-ozo-gold/30">
-            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=1000&q=85" alt="Friendly Optometrist consultation" class="w-full h-[460px] object-cover">
-            <div class="absolute bottom-4 left-4 right-4 bg-ozo-night/90 p-4 rounded-2xl backdrop-blur-md border border-ozo-gold/20">
-              <div class="flex items-center gap-3">
-                <div class="w-10 h-10 rounded-full bg-ozo-gold text-ozo-dark font-extrabold flex items-center justify-center">
-                  ♥
-                </div>
+            <div class="space-y-4 pt-2">
+              
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-white shadow-sm border border-slate-100">
+                <div class="w-10 h-10 rounded-full bg-emerald/10 text-emerald flex items-center justify-center font-bold shrink-0">1</div>
                 <div>
-                  <p class="text-sm font-bold">Personalized Fitting Experience</p>
-                  <p class="text-xs text-gray-300">Warm, friendly optical specialists at your service</p>
+                  <h4 class="font-bold text-emerald-dark">Anti-Reflective & Hydrophobic Coatings</h4>
+                  <p class="text-xs sm:text-sm text-slate-500">Eliminates distracting halos during night driving and repels smudges, dust, and water.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-white shadow-sm border border-slate-100">
+                <div class="w-10 h-10 rounded-full bg-emerald/10 text-emerald flex items-center justify-center font-bold shrink-0">2</div>
+                <div>
+                  <h4 class="font-bold text-emerald-dark">Blue-Light Blocking Optics</h4>
+                  <p class="text-xs sm:text-sm text-slate-500">Filters harmful blue violet radiation emitted by smartphones, laptops, and LED screens.</p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 p-4 rounded-xl bg-white shadow-sm border border-slate-100">
+                <div class="w-10 h-10 rounded-full bg-emerald/10 text-emerald flex items-center justify-center font-bold shrink-0">3</div>
+                <div>
+                  <h4 class="font-bold text-emerald-dark">Photochromic / Smart Transition Lenses</h4>
+                  <p class="text-xs sm:text-sm text-slate-500">Seamlessly transitions from crystal clear indoors to protective dark sunglasses in bright sunlight.</p>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 3: ADVANCED AUTOREFRACTOR MACHINE -->
+    <section id="autorefractor" class="py-24 bg-emerald-dark text-white relative overflow-hidden">
+      <div class="absolute right-0 top-0 w-1/3 h-full bg-gold/5 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Machine Copy -->
+          <div class="lg:col-span-6 space-y-6 reveal-el">
+            <span class="text-xs font-bold uppercase tracking-widest text-gold px-3 py-1 bg-emerald/80 border border-gold/30 rounded-full inline-block">Chapter 03</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-white">Digital Eye Diagnostic Autorefractor</h2>
+            <p class="text-emerald-100 text-lg leading-relaxed">
+              We eliminate guesswork with computerized automated eye refraction technology. Our digital diagnostic equipment maps your eye's refractive curvature within seconds, pinpointing astigmatism, myopia, and hyperopia with micro-level accuracy.
+            </p>
+
+            <ul class="space-y-3 pt-2 text-sm text-emerald-100">
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-gold text-emerald-dark font-bold text-xs flex items-center justify-center">✓</span>
+                <span>Instant automated keratometry & refractive power measurement</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-gold text-emerald-dark font-bold text-xs flex items-center justify-center">✓</span>
+                <span>Gentle, non-contact digital optical alignment</span>
+              </li>
+              <li class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-gold text-emerald-dark font-bold text-xs flex items-center justify-center">✓</span>
+                <span>Precise baseline data for tailored visual comfort</span>
+              </li>
+            </ul>
+
+            <div class="p-4 rounded-xl bg-emerald/40 border border-gold/20 flex items-center gap-4 text-xs text-gold">
+              <span class="text-2xl">🔬</span>
+              <p>Calibrated monthly to guarantee medical-grade precision diagnostic standards.</p>
+            </div>
+          </div>
+
+          <!-- Real Machine Photo -->
+          <div class="lg:col-span-6 reveal-el">
+            <div class="relative rounded-3xl overflow-hidden border border-gold/40 shadow-2xl aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Real Autorefractor automated computerized eye examination machine" 
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/80 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6 p-4 rounded-xl glass-card-dark border border-gold/30 text-white">
+                <p class="text-xs text-gold uppercase font-bold">Equipment Spec</p>
+                <p class="text-sm font-semibold">High-Precision Computerized Refractor Unit</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 4: AUTOMATED EDGING & LENS CRAFTING MACHINE -->
+    <section id="crafting" class="py-24 bg-cream relative border-b border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Edging Machine Visual -->
+          <div class="lg:col-span-6 order-2 lg:order-1 reveal-el">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gold/30 aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Automated lens edging machine precision optical laboratory workshop" 
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 p-4 rounded-xl glass-card border border-gold/30">
+                <p class="text-xs font-bold text-emerald uppercase">In-House Optical Lab</p>
+                <p class="text-sm font-bold text-emerald-dark">Patternless 3D Lens Edging & Mounting</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Machine Description -->
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 reveal-el">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block">Chapter 04</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Automated Lens Edging Lab</h2>
+            <p class="text-slate-600 text-lg leading-relaxed">
+              Once your prescription is verified, your lenses are cut in our state-of-the-art automated edging machine. Using 3D frame tracing, the machine shapes the raw optical lens to match the exact millimeter curvature of your chosen frame.
+            </p>
+
+            <div class="grid grid-cols-2 gap-4 pt-2">
+              <div class="p-4 rounded-2xl glass-card border border-gold/20">
+                <div class="text-emerald font-bold text-2xl font-serif">0.01mm</div>
+                <div class="text-xs text-slate-600 mt-1">3D Tracing Bevel Accuracy</div>
+              </div>
+              <div class="p-4 rounded-2xl glass-card border border-gold/20">
+                <div class="text-emerald font-bold text-2xl font-serif">Custom</div>
+                <div class="text-xs text-slate-600 mt-1">Grooving & Polished Edges</div>
+              </div>
+            </div>
+
+            <p class="text-sm text-slate-500 italic">
+              "We take pride in crafting your eyewear locally inside our Phnom Penh store, combining automated precision with hand inspection."
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 5: FRIENDLY CUSTOMER SERVICE & FITTING -->
+    <section id="service" class="py-24 bg-surface relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Friendly Service Copy -->
+          <div class="lg:col-span-6 space-y-6 reveal-el">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block">Chapter 05</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Warm & Personalized Care</h2>
+            <p class="text-slate-600 text-lg leading-relaxed">
+              Choosing glasses should be an enjoyable experience. Our friendly opticians consult with you step-by-step, helping you test trial frames, adjust nose pads, and align temple arms for total ear and bridge comfort.
+            </p>
+
+            <div class="space-y-4 text-sm text-slate-700">
+              <div class="flex gap-4 items-start">
+                <span class="text-2xl">😊</span>
+                <div>
+                  <h4 class="font-bold text-emerald-dark">Welcoming Consultations</h4>
+                  <p class="text-slate-500">We take time to understand your daily work habits, reading needs, and style preferences.</p>
+                </div>
+              </div>
+              <div class="flex gap-4 items-start">
+                <span class="text-2xl">👓</span>
+                <div>
+                  <h4 class="font-bold text-emerald-dark">Trial Frame Ergonomics</h4>
+                  <p class="text-slate-500">Test your vision in real time before lens cutting to ensure comfortable focus.</p>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Content Right -->
-        <div class="lg:col-span-6 space-y-6 reveal">
-          <span class="text-ozo-gold font-extrabold uppercase tracking-widest text-xs">Warm & Welcoming</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold">Friendly Guidance & Custom Frame Fitting</h2>
-          <p class="text-gray-200 leading-relaxed">
-            Choosing glasses should be an enjoyable experience. Our friendly staff takes the time to listen to your needs, assess your face shape, and recommend frames and lenses that match your personal lifestyle and vision requirements.
-          </p>
-
-          <ul class="space-y-3 pt-2">
-            <li class="flex items-center gap-3 text-sm">
-              <span class="w-6 h-6 rounded-full bg-ozo-gold text-ozo-dark flex items-center justify-center font-bold text-xs">✓</span>
-              <span>1-on-1 frame recommendations based on face shape and tone</span>
-            </li>
-            <li class="flex items-center gap-3 text-sm">
-              <span class="w-6 h-6 rounded-full bg-ozo-gold text-ozo-dark flex items-center justify-center font-bold text-xs">✓</span>
-              <span>Pupillary Distance (PD) alignment & ear bridge adjustments</span>
-            </li>
-            <li class="flex items-center gap-3 text-sm">
-              <span class="w-6 h-6 rounded-full bg-ozo-gold text-ozo-dark flex items-center justify-center font-bold text-xs">✓</span>
-              <span>Free lifetime cleaning and screw tight adjustments</span>
-            </li>
-          </ul>
-
-          <div class="pt-4">
-            <button onclick="openBookingModal()" class="bg-ozo-gold hover:bg-ozo-golddark text-ozo-dark px-8 py-4 rounded-full font-extrabold text-base transition-all shadow-lg">
-              Visit Store for Personal Fitting →
-            </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 6: Premium Packaging & Unboxing -->
-  <section id="packaging" class="py-24 bg-ozo-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Content Left -->
-        <div class="lg:col-span-6 space-y-6 reveal">
-          <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">The OzO Experience</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate">Handed with care. Ready to wear.</h2>
-          <p class="text-ozo-muted leading-relaxed">
-            Every completed eyewear pair is thoroughly inspected for optical purity, sanitized, and carefully placed inside our signature OzO protective hard case with premium microfiber cleaning cloth and gift bag.
-          </p>
-
-          <div class="grid grid-cols-2 gap-4 pt-2">
-            <div class="bg-white p-4 rounded-2xl border border-ozo-dark/10">
-              <p class="font-bold text-ozo-dark text-base">Branded Hardcase</p>
-              <p class="text-xs text-ozo-muted mt-1">Durable protection for your glasses on the move.</p>
-            </div>
-            <div class="bg-white p-4 rounded-2xl border border-ozo-dark/10">
-              <p class="font-bold text-ozo-dark text-base">Microfiber Cloth</p>
-              <p class="text-xs text-ozo-muted mt-1">Ultra-soft streak-free lens cleaning cloth.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Image Right -->
-        <div class="lg:col-span-6 reveal">
-          <div class="relative rounded-3xl overflow-hidden shadow-xl bg-white p-4 border border-ozo-dark/10">
-            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=85" alt="Customer receiving premium eyewear packaging" class="w-full h-[400px] object-cover rounded-2xl">
-            <div class="mt-4 p-2 text-center">
-              <p class="font-bold text-ozo-slate text-sm">Crafted with precision • Handed to customer with joy</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 7: Social Hub & Community -->
-  <section id="social" class="py-20 bg-white border-t border-ozo-dark/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
-      <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">Stay Connected</span>
-      <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate mt-2">Join the OzO Optical Community</h2>
-      <p class="text-ozo-muted mt-2 max-w-xl mx-auto">Follow us for frame arrivals, eyecare tips, and special promotions on Facebook, Telegram, TikTok, and Instagram.</p>
-
-      <div class="flex flex-wrap justify-center gap-4 mt-8">
-        <!-- Facebook -->
-        <a href="https://facebook.com" target="_blank" class="flex items-center gap-3 bg-ozo-cream hover:bg-ozo-dark hover:text-white border border-ozo-dark/10 text-ozo-slate px-6 py-3.5 rounded-2xl font-bold transition-all shadow-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-          <span>Facebook</span>
-        </a>
-
-        <!-- Telegram -->
-        <a href="https://t.me" target="_blank" class="flex items-center gap-3 bg-ozo-cream hover:bg-ozo-dark hover:text-white border border-ozo-dark/10 text-ozo-slate px-6 py-3.5 rounded-2xl font-bold transition-all shadow-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.562 8.161c-.18.717-.962 4.084-1.362 5.462-.168.586-.5.781-.806.795-.668.032-1.175-.44-1.822-.864-1.013-.664-1.586-1.077-2.568-1.724-1.135-.747-.399-1.159.248-1.831.17-.176 3.109-2.85 3.167-3.094.007-.03.014-.148-.056-.21-.07-.062-.172-.041-.247-.024-.106.024-1.793 1.14-5.061 3.345-.479.33-.913.491-1.302.482-.428-.009-1.252-.242-1.865-.441-.752-.245-1.349-.374-1.297-.789.027-.216.324-.437.893-.663 3.498-1.524 5.831-2.529 7.001-3.014 3.332-1.386 4.025-1.627 4.476-1.635.099-.002.321.023.465.14.121.099.155.232.171.326.016.094.036.31.02.481z"/></svg>
-          <span>Telegram</span>
-        </a>
-
-        <!-- TikTok -->
-        <a href="https://tiktok.com" target="_blank" class="flex items-center gap-3 bg-ozo-cream hover:bg-ozo-dark hover:text-white border border-ozo-dark/10 text-ozo-slate px-6 py-3.5 rounded-2xl font-bold transition-all shadow-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.82.56-1.36 1.52-1.39 2.52-.03 1.05.47 2.1 1.34 2.68.96.65 2.27.71 3.26.15.82-.45 1.38-1.3 1.47-2.24.08-2.6.03-5.2.04-7.8.01-4.66.01-9.33.01-14z"/></svg>
-          <span>TikTok</span>
-        </a>
-
-        <!-- Instagram -->
-        <a href="https://instagram.com" target="_blank" class="flex items-center gap-3 bg-ozo-cream hover:bg-ozo-dark hover:text-white border border-ozo-dark/10 text-ozo-slate px-6 py-3.5 rounded-2xl font-bold transition-all shadow-sm">
-          <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-          <span>Instagram</span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 8: Location & Interactive Google Map -->
-  <section id="location" class="py-24 bg-ozo-cream">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <!-- Location Details Left -->
-        <div class="lg:col-span-5 space-y-6 reveal">
-          <span class="text-ozo-golddark font-extrabold uppercase tracking-widest text-xs">Visit Our Store</span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-ozo-slate">OzO Optical Shop (អូហ្សូ អុបទិក)</h2>
-          <p class="text-ozo-muted leading-relaxed">
-            Come visit our shop in Phnom Penh for a personal fitting, prescription eye scan, or frame styling consultation.
-          </p>
-
-          <div class="space-y-4 pt-2">
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-ozo-dark text-white flex items-center justify-center font-bold">📍</div>
-              <div>
-                <p class="font-bold text-ozo-slate">Store Location</p>
-                <p class="text-sm text-ozo-muted">Phnom Penh, Cambodia</p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-ozo-dark text-white flex items-center justify-center font-bold">📞</div>
-              <div>
-                <p class="font-bold text-ozo-slate">Phone & Telegram</p>
-                <p class="text-sm text-ozo-muted"><a href="tel:+85570333783" class="hover:text-ozo-dark font-semibold">070 333 783</a></p>
-              </div>
-            </div>
-
-            <div class="flex items-start gap-4">
-              <div class="w-10 h-10 rounded-xl bg-ozo-dark text-white flex items-center justify-center font-bold">🕒</div>
-              <div>
-                <p class="font-bold text-ozo-slate">Opening Hours</p>
-                <p class="text-sm text-ozo-muted">Monday – Sunday: 8:00 AM – 8:00 PM</p>
+          <!-- Real Human Optician Consulting Customer -->
+          <div class="lg:col-span-6 reveal-el">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gold/30 aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Real friendly optician staff fitting glasses for a smiling customer" 
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 p-4 rounded-xl glass-card-dark text-white border border-gold/30">
+                <p class="text-xs text-gold uppercase font-bold">OzO Hospitality</p>
+                <p class="text-sm font-semibold">Attentive Care & Professional Fitting</p>
               </div>
             </div>
           </div>
 
-          <div class="pt-4">
-            <a href="https://maps.app.goo.gl/VfBTcg55cTsViNcH9" target="_blank" class="inline-flex items-center gap-2 bg-ozo-dark hover:bg-ozo-deep text-white px-8 py-4 rounded-full font-bold shadow-lg transition-all">
-              <span>Open in Google Maps</span>
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 6: QUALITY CONTROL, PACKAGING & HANDOVER -->
+    <section id="packaging" class="py-24 bg-cream relative border-b border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Unboxing Image -->
+          <div class="lg:col-span-6 order-2 lg:order-1 reveal-el">
+            <div class="relative rounded-3xl overflow-hidden shadow-2xl border border-gold/30 aspect-[4/3]">
+              <img src="https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&w=1000&q=80" 
+                   alt="Real OzO Optical luxury packaging box, protective case, microfiber cloth handover" 
+                   class="w-full h-full object-cover">
+              <div class="absolute inset-0 bg-gradient-to-t from-emerald-dark/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 p-4 rounded-xl glass-card border border-gold/30">
+                <p class="text-xs font-bold text-emerald uppercase">The Unboxing Experience</p>
+                <p class="text-sm font-bold text-emerald-dark">OzO Custom Hard Case & Microfiber Cloth</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quality & Handover Details -->
+          <div class="lg:col-span-6 order-1 lg:order-2 space-y-6 reveal-el">
+            <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block">Chapter 06</span>
+            <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Quality Control & Handover</h2>
+            <p class="text-slate-600 text-lg leading-relaxed">
+              Before handover, every pair of finished glasses undergoes strict quality checks—verifying lens power accuracy, frame alignment, and coating purity.
+            </p>
+
+            <div class="space-y-3 pt-2 text-sm text-slate-700">
+              <div class="p-4 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between">
+                <span class="font-bold text-emerald-dark">1. Final Focimeter Verification</span>
+                <span class="text-xs font-semibold text-emerald bg-emerald/10 px-2.5 py-1 rounded-full">Pass</span>
+              </div>
+              <div class="p-4 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between">
+                <span class="font-bold text-emerald-dark">2. Ultrasonic Micro-Cleaning</span>
+                <span class="text-xs font-semibold text-emerald bg-emerald/10 px-2.5 py-1 rounded-full">Pass</span>
+              </div>
+              <div class="p-4 rounded-xl bg-white border border-slate-200/80 flex items-center justify-between">
+                <span class="font-bold text-emerald-dark">3. Signature OzO Custom Packaging</span>
+                <span class="text-xs font-semibold text-emerald bg-emerald/10 px-2.5 py-1 rounded-full">Complete</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+
+    <!-- SECTION 7: CALL TO ACTION & SOCIAL MEDIA HUB -->
+    <section id="contact" class="py-24 bg-gradient-to-br from-emerald-dark via-emerald to-emerald-dark text-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        
+        <div class="max-w-3xl mx-auto space-y-8 reveal-el">
+          <span class="text-xs font-bold uppercase tracking-widest text-gold px-4 py-1.5 bg-emerald-dark/60 border border-gold/30 rounded-full inline-block">Chapter 07</span>
+          
+          <h2 class="font-serif text-4xl sm:text-6xl font-bold leading-tight">
+            Ready for a Clearer View?
+          </h2>
+          
+          <p class="text-emerald-100 text-lg leading-relaxed">
+            Visit OzO Optical (អូហ្សូ អុបទិក) today. Let our team find eyewear that elevates your personal look with ultimate clarity.
+          </p>
+
+          <!-- Action Buttons -->
+          <div class="flex flex-wrap justify-center items-center gap-4 pt-4">
+            <a href="tel:+85570333783" class="px-8 py-4 rounded-full bg-gold text-emerald-dark font-bold text-sm uppercase tracking-wider hover:bg-white transition-all transform hover:-translate-y-1 shadow-xl">
+              📞 Call 070 333 783
+            </a>
+            <a href="https://maps.app.goo.gl/VfBTcg55cTsViNcH9" target="_blank" rel="noopener" class="px-8 py-4 rounded-full border border-gold/50 bg-emerald-dark/40 text-gold hover:text-white font-semibold text-sm uppercase tracking-wider transition-all">
+              📍 Get Shop Directions
             </a>
           </div>
+
+          <!-- Social Media Hub -->
+          <div class="pt-12 border-t border-gold/20">
+            <p class="text-xs font-semibold uppercase tracking-widest text-gold mb-6">Connect With OzO Optical on Social Media</p>
+            
+            <div class="flex justify-center items-center gap-6">
+              
+              <!-- Facebook Icon -->
+              <a href="#" aria-label="OzO Optical Facebook" class="w-14 h-14 rounded-full bg-emerald-dark/80 border border-gold/30 flex items-center justify-center text-white hover:bg-gold hover:text-emerald-dark hover:scale-110 transition-all shadow-lg group">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                </svg>
+              </a>
+
+              <!-- Telegram Icon -->
+              <a href="https://t.me/" target="_blank" rel="noopener" aria-label="OzO Optical Telegram" class="w-14 h-14 rounded-full bg-emerald-dark/80 border border-gold/30 flex items-center justify-center text-white hover:bg-gold hover:text-emerald-dark hover:scale-110 transition-all shadow-lg group">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.562 8.161c-.18.717-.962 4.084-1.362 5.462-.17.583-.384.779-.59.797-.45.041-.791-.299-1.227-.585-.683-.447-1.069-.724-1.732-1.161-.767-.505-.27-.783.167-1.238.114-.119 2.1-1.925 2.139-2.091.005-.021.009-.098-.037-.139s-.112-.027-.161-.016c-.069.016-1.17.744-3.303 2.184-.312.214-.595.32-.848.314-.28-.006-.818-.158-1.218-.288-.491-.16-88-.25-.845-.515.018-.138.196-.28.533-.425 2.094-.912 3.492-1.514 4.193-1.806 1.998-.832 2.414-.977 2.684-.982.06 0 .193.014.28.087.073.061.094.145.103.204.01.065.02.212.01.334z"/>
+                </svg>
+              </a>
+
+              <!-- TikTok Icon -->
+              <a href="#" aria-label="OzO Optical TikTok" class="w-14 h-14 rounded-full bg-emerald-dark/80 border border-gold/30 flex items-center justify-center text-white hover:bg-gold hover:text-emerald-dark hover:scale-110 transition-all shadow-lg group">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64c.29 0 .58.04.86.12V9.38a6.34 6.34 0 0 0-1-.08 6.34 6.34 0 1 0 6.34 6.34V9.65a8.16 8.16 0 0 0 4.91 1.61V7.81a4.84 4.84 0 0 1-1-.12z"/>
+                </svg>
+              </a>
+
+              <!-- Instagram Icon -->
+              <a href="#" aria-label="OzO Optical Instagram" class="w-14 h-14 rounded-full bg-emerald-dark/80 border border-gold/30 flex items-center justify-center text-white hover:bg-gold hover:text-emerald-dark hover:scale-110 transition-all shadow-lg group">
+                <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+                  <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                </svg>
+              </a>
+
+            </div>
+          </div>
+
         </div>
 
-        <!-- Embedded Interactive Map Right -->
-        <div class="lg:col-span-7 reveal">
-          <div class="rounded-3xl overflow-hidden shadow-2xl border-4 border-white h-[450px] relative bg-gray-200">
+      </div>
+    </section>
+
+
+    <!-- SECTION 8: INTERACTIVE MAP & LOCATION -->
+    <section id="location" class="py-24 bg-surface relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <div class="max-w-3xl mx-auto text-center mb-12 reveal-el">
+          <span class="text-xs font-bold uppercase tracking-widest text-emerald font-sans px-3 py-1 bg-gold/20 rounded-full inline-block mb-3">Chapter 08</span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-bold text-emerald-dark">Visit Our Shop in Phnom Penh</h2>
+          <p class="mt-4 text-slate-600 text-base sm:text-lg">Experience our full range of frames and eye diagnostic machinery in person.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch reveal-el">
+          
+          <!-- Location Details Card -->
+          <div class="lg:col-span-4 glass-card p-8 rounded-3xl flex flex-col justify-between space-y-6">
+            <div class="space-y-6">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-emerald text-gold flex items-center justify-center font-bold">📍</div>
+                <div>
+                  <h3 class="font-serif font-bold text-xl text-emerald-dark">OzO Optical</h3>
+                  <p class="text-xs text-slate-500">អូហ្សូ អុបទិក · Phnom Penh</p>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-200/80 pt-4 space-y-3 text-sm text-slate-700">
+                <p><strong>Phone:</strong> <a href="tel:+85570333783" class="text-emerald font-semibold hover:underline">070 333 783</a></p>
+                <p><strong>Hours:</strong> Mon – Sun: 8:00 AM – 8:00 PM</p>
+                <p><strong>Services:</strong> Autorefractor Test, Custom Edging, Frame Repair, Fitting Consultation</p>
+              </div>
+            </div>
+
+            <!-- MANDATORY MAP DIRECT LINK -->
+            <a href="https://maps.app.goo.gl/VfBTcg55cTsViNcH9" 
+               target="_blank" 
+               rel="noopener" 
+               class="w-full text-center px-6 py-3.5 rounded-full bg-emerald text-gold font-bold text-sm uppercase tracking-wider hover:bg-emerald-dark transition-colors shadow-lg inline-block">
+              Open Google Maps App ↗
+            </a>
+          </div>
+
+          <!-- Google Maps Embed Frame -->
+          <div class="lg:col-span-8 rounded-3xl overflow-hidden shadow-2xl border border-gold/30 min-h-[380px] relative">
             <iframe 
+              title="OzO Optical Shop Location Map Phnom Penh"
               src="https://www.google.com/maps?q=11.5302464,104.8352442&z=17&output=embed" 
-              class="w-full h-full border-0" 
-              allowfullscreen="" 
+              class="w-full h-full min-h-[400px] border-0" 
               loading="lazy" 
-              referrerpolicy="no-referrer-when-downgrade"
-              title="OzO Optical Google Map Location">
+              referrerpolicy="no-referrer-when-downgrade">
             </iframe>
           </div>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="bg-ozo-night text-white border-t border-ozo-dark/20 py-16">
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- LUXURY FOOTER -->
+  <footer class="bg-emerald-dark text-white border-t border-gold/20 py-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-gray-800">
-        <!-- Col 1 -->
-        <div class="md:col-span-2 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-10 h-10 rounded-full bg-ozo-dark flex items-center justify-center text-ozo-gold font-bold">
-              👓
-            </div>
-            <span class="text-xl font-bold text-white">OzO Optical (អូហ្សូ អុបទិក)</span>
+      <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+        
+        <!-- Brand -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-emerald border border-gold/40 flex items-center justify-center p-1">
+            <img src="assets/ozo-logo.png" alt="OzO Optical Logo" class="w-full h-full object-contain rounded-full" onerror="this.onerror=null; this.src='https://placehold.co/100x100/00452f/c9c08f?text=OzO';">
           </div>
-          <p class="text-sm text-gray-400 max-w-sm">
-            A clearer view. A style that's you. Discover eyewear that brings your personality into focus.
-          </p>
+          <div>
+            <p class="font-serif font-bold text-lg text-white">OzO Optical</p>
+            <p class="text-[10px] text-gold uppercase tracking-wider">អូហ្សូ អុបទិក</p>
+          </div>
         </div>
 
-        <!-- Col 2 -->
-        <div>
-          <h4 class="text-ozo-gold font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
-          <ul class="space-y-2 text-sm text-gray-300">
-            <li><a href="#frames" class="hover:text-white transition-colors">Optical Frames</a></li>
-            <li><a href="#lenses" class="hover:text-white transition-colors">Lens Technology</a></li>
-            <li><a href="#technology" class="hover:text-white transition-colors">Autorefractor Suite</a></li>
-            <li><a href="#fitting" class="hover:text-white transition-colors">Custom Fitting</a></li>
-          </ul>
+        <!-- Footer Links -->
+        <div class="flex flex-wrap justify-center gap-6 text-xs text-emerald-200">
+          <a href="#frames" class="hover:text-gold transition-colors">Frames</a>
+          <a href="#lenses" class="hover:text-gold transition-colors">Lenses</a>
+          <a href="#autorefractor" class="hover:text-gold transition-colors">Autorefractor</a>
+          <a href="#crafting" class="hover:text-gold transition-colors">Edging Lab</a>
+          <a href="#service" class="hover:text-gold transition-colors">Customer Care</a>
+          <a href="#location" class="hover:text-gold transition-colors">Location</a>
         </div>
 
-        <!-- Col 3 -->
-        <div>
-          <h4 class="text-ozo-gold font-bold text-sm uppercase tracking-wider mb-4">Contact & Support</h4>
-          <ul class="space-y-2 text-sm text-gray-300">
-            <li>Phnom Penh, Cambodia</li>
-            <li>Tel: <a href="tel:+85570333783" class="hover:text-white">070 333 783</a></li>
-            <li>Telegram Channel</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-400 gap-4">
-        <p>© <span id="year"></span> OzO Optical (អូហ្សូ អុបទិក). All rights reserved.</p>
-        <div class="flex gap-6">
-          <a href="#" class="hover:text-white">Privacy Policy</a>
-          <a href="#" class="hover:text-white">Terms of Service</a>
+        <!-- Copyright -->
+        <div class="text-xs text-emerald-200/70">
+          © <span id="year"></span> OzO Optical (អូហ្សូ អុបទិក). All rights reserved.
         </div>
       </div>
     </div>
   </footer>
 
-  <!-- Booking / Contact Modal -->
-  <div id="bookingModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-ozo-dark/10">
-      <button onclick="closeBookingModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ozo-cream text-ozo-slate flex items-center justify-center font-bold">✕</button>
-      
-      <div class="text-center mb-6">
-        <div class="w-12 h-12 rounded-full bg-ozo-dark/10 text-ozo-dark flex items-center justify-center mx-auto mb-2 text-xl">📅</div>
-        <h3 class="text-xl font-bold text-ozo-slate">Book Vision Exam & Fitting</h3>
-        <p class="text-xs text-ozo-muted mt-1">Schedule your personal visit with our OzO Optical specialists.</p>
-      </div>
 
-      <form id="appointmentForm" class="space-y-4">
-        <div>
-          <label class="block text-xs font-bold text-ozo-slate uppercase mb-1">Your Full Name</label>
-          <input type="text" required placeholder="Name" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-ozo-dark">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-ozo-slate uppercase mb-1">Phone / Telegram Number</label>
-          <input type="tel" required placeholder="070 333 783" class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-ozo-dark">
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-ozo-slate uppercase mb-1">Service Required</label>
-          <select class="w-full px-4 py-3 rounded-xl border border-gray-200 text-sm focus:outline-none focus:border-ozo-dark">
-            <option>Frame Fitting & Selection</option>
-            <option>Autorefractor Eye Test</option>
-            <option>Lens Replacement / Cut</option>
-            <option>General Vision Inquiry</option>
-          </select>
-        </div>
-        <button type="submit" class="w-full bg-ozo-dark text-white py-3.5 rounded-xl font-bold text-sm shadow-md hover:bg-ozo-deep transition-all">
-          Confirm Appointment Request
-        </button>
-      </form>
-    </div>
-  </div>
-
-  <!-- Frame Detail Modal -->
-  <div id="frameModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative border border-ozo-dark/10">
-      <button onclick="closeFrameModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-ozo-cream text-ozo-slate flex items-center justify-center font-bold">✕</button>
-      <div id="frameModalContent" class="space-y-4">
-        <!-- Dynamic content injected via Javascript -->
-      </div>
-    </div>
-  </div>
-
-  <!-- Scripts -->
+  <!-- INTERACTIVE LOGIC & SCROLL REVEAL OBSERVER -->
   <script>
-    // Set Year
+    // Update copyright year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Mobile Menu Toggle
-    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-    const mobileMenu = document.getElementById('mobileMenu');
-    mobileMenuBtn.addEventListener('click', () => {
+    // Mobile Menu Toggle logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    menuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
     });
 
-    document.querySelectorAll('.mobile-link').forEach(link => {
-      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
     });
 
-    // Frame Filtering
-    function filterFrames(category) {
-      const cards = document.querySelectorAll('.frame-card');
-      const buttons = document.querySelectorAll('.filter-btn');
-      
-      buttons.forEach(btn => {
-        btn.classList.remove('bg-ozo-dark', 'text-white');
-        btn.classList.add('bg-ozo-cream', 'text-ozo-slate');
-      });
-      event.target.classList.remove('bg-ozo-cream', 'text-ozo-slate');
-      event.target.classList.add('bg-ozo-dark', 'text-white');
+    // Scroll-driven Intersection Observer for smooth endless scroll entrances
+    const revealElements = document.querySelectorAll('.reveal-el');
 
-      cards.forEach(card => {
-        if (category === 'all' || card.classList.contains(category)) {
-          card.style.display = 'block';
-        } else {
-          card.style.display = 'none';
-        }
-      });
-    }
-
-    // Modal Handlers
-    function openBookingModal() {
-      document.getElementById('bookingModal').classList.remove('hidden');
-    }
-    function closeBookingModal() {
-      document.getElementById('bookingModal').classList.add('hidden');
-    }
-
-    function openFrameModal(title, material, imgSrc) {
-      const modal = document.getElementById('frameModal');
-      const content = document.getElementById('frameModalContent');
-      content.innerHTML = `
-        <div class="h-64 rounded-2xl overflow-hidden bg-ozo-cream mb-4">
-          <img src="${imgSrc}" class="w-full h-full object-cover">
-        </div>
-        <h3 class="text-2xl font-bold text-ozo-slate">${title}</h3>
-        <p class="text-xs font-bold uppercase tracking-wider text-ozo-golddark">${material}</p>
-        <p class="text-sm text-ozo-muted">Handcrafted frame designed for optimal weight distribution, durable temple hinges, and all-day vision comfort.</p>
-        <button onclick="closeFrameModal(); openBookingModal();" class="w-full bg-ozo-dark text-white py-3 rounded-xl font-bold text-sm mt-2">
-          Try On in Store
-        </button>
-      `;
-      modal.classList.remove('hidden');
-    }
-    function closeFrameModal() {
-      document.getElementById('frameModal').classList.add('hidden');
-    }
-
-    // Form Submission
-    document.getElementById('appointmentForm').addEventListener('submit', function(e) {
-      e.preventDefault();
-      alert('Thank you! Your appointment request has been received. Our team will contact you shortly.');
-      closeBookingModal();
-    });
-
-    // Scroll Animation (IntersectionObserver)
-    const observer = new IntersectionObserver((entries) => {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
+          entry.target.classList.add('is-visible');
+          // Once animated, keep visible
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.1 });
+    }, {
+      threshold: 0.12,
+      rootMargin: '0px 0px -40px 0px'
+    });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    revealElements.forEach(element => {
+      revealObserver.observe(element);
+    });
   </script>
+
 </body>
 </html>
